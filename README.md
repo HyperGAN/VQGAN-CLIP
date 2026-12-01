@@ -24,20 +24,20 @@ Environment:
 
 ## Set up
 
-Example set up using Anaconda to create a virtual Python environment with the prerequisites:
+Install Python 3.11 and create a fresh environment. Select the official PyTorch wheel index for your hardware (the example uses CUDA 12.6). Use the CPU index at https://download.pytorch.org/whl/cpu for a CPU environment.
 
 ```sh
-conda create --name vqgan python=3.9
-conda activate vqgan
-
-pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html
-pip install ftfy regex tqdm omegaconf pytorch-lightning IPython kornia imageio imageio-ffmpeg einops torch_optimizer
-
-git clone https://github.com/openai/CLIP
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.13.0 torchvision==0.28.0
+python -m pip install -r requirements.txt
 git clone https://github.com/CompVis/taming-transformers.git
+git -C taming-transformers checkout --detach 3ba01b241669f5ade541ce990f7650a3b8f65318
+git -C taming-transformers apply ../taming-pytorch.patch
+python generate.py --help
 ```
 
-In my development environment both CLIP and taming-transformers are present in the local directory, and so aren't present in the `requirements.txt` or `vqgan.yml` files.
+The patch replaces the removed PyTorch string-type helper in the Taming checkout. The CLIP source revision is pinned in requirements.in. Refresh the Python requirements on Python 3.11 using the uv command recorded at the top of requirements-common.lock.
 
 You will also need at least 1 VQGAN pretrained model. E.g.
 
