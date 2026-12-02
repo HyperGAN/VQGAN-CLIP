@@ -1,0 +1,9 @@
+diff --git i/taming/data/utils.py w/taming/data/utils.py
+index 2b3c3d5..2e956fa 100644
+--- i/taming/data/utils.py
++++ w/taming/data/utils.py
+@@ -10,3 +10,3 @@ import torch
+ from taming.data.helper_types import Annotation
+-from torch._six import string_classes
++string_classes = (str, bytes)
+ from torch.utils.data._utils.collate import np_str_obj_array_pattern, default_collate_err_msg_format

@@ -28,7 +28,7 @@ torch.backends.cudnn.benchmark = False		# NR: True is a bit faster, but can lead
 
 from torch_optimizer import DiffGrad, AdamP, RAdam
 
-from CLIP import clip
+import clip
 import kornia.augmentation as K
 import numpy as np
 import imageio
@@ -46,7 +46,7 @@ warnings.filterwarnings('ignore')
 
 # Reduce the default image size if low VRAM
 default_image_size = 512
-if get_device_properties(0).total_memory <= 2 ** 33:  # 2 ** 33 = 8,589,934,592 bytes = 8 GB
+if torch.cuda.is_available() and get_device_properties(0).total_memory <= 2 ** 33:  # 2 ** 33 = 8,589,934,592 bytes = 8 GB
     default_image_size = 318
 
 # Create the parser
@@ -348,15 +348,14 @@ def resize_image(image, out_size):
     ratio = image.size[0] / image.size[1]
     area = min(image.size[0] * image.size[1], out_size[0] * out_size[1])
     size = round((area * ratio)**0.5), round((area / ratio)**0.5)
-    return image.resize(size, Image.LANCZOS)
+    return image.resize(size, Image.Resampling.LANCZOS)
 
 
 
 # Do it
 device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 model = load_vqgan_model(args.vqgan_config, args.vqgan_checkpoint).to(device)
-jit = True if float(torch.__version__[:3]) < 1.8 else False
-perceptor = clip.load(args.clip_model, jit=jit)[0].eval().requires_grad_(False).to(device)
+perceptor = clip.load(args.clip_model, jit=False)[0].eval().requires_grad_(False).to(device)
 
 # clock=deepcopy(perceptor.visual.positional_embedding.data)
 # perceptor.visual.positional_embedding.data = clock/clock.max()
@@ -394,19 +393,19 @@ if args.init_image:
     else:
       img = Image.open(args.init_image)
     pil_image = img.convert('RGB')
-    pil_image = pil_image.resize((sideX, sideY), Image.LANCZOS)
+    pil_image = pil_image.resize((sideX, sideY), Image.Resampling.LANCZOS)
     pil_tensor = TF.to_tensor(pil_image)
     z, *_ = model.encode(pil_tensor.to(device).unsqueeze(0) * 2 - 1)
 elif args.init_noise == 'pixels':
     img = random_noise_image(args.size[0], args.size[1])    
     pil_image = img.convert('RGB')
-    pil_image = pil_image.resize((sideX, sideY), Image.LANCZOS)
+    pil_image = pil_image.resize((sideX, sideY), Image.Resampling.LANCZOS)
     pil_tensor = TF.to_tensor(pil_image)
     z, *_ = model.encode(pil_tensor.to(device).unsqueeze(0) * 2 - 1)
 elif args.init_noise == 'gradient':
     img = random_gradient_image(args.size[0], args.size[1])
     pil_image = img.convert('RGB')
-    pil_image = pil_image.resize((sideX, sideY), Image.LANCZOS)
+    pil_image = pil_image.resize((sideX, sideY), Image.Resampling.LANCZOS)
     pil_tensor = TF.to_tensor(pil_image)
     z, *_ = model.encode(pil_tensor.to(device).unsqueeze(0) * 2 - 1)
 else:
