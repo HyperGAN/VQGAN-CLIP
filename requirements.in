@@ -12,3 +12,4 @@ numpy<3
 imageio
 imageio-ffmpeg
 tqdm
+requests

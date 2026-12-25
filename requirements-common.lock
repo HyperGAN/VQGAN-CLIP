@@ -8,6 +8,10 @@ aiosignal==1.4.0
     # via aiohttp
 attrs==26.1.0
     # via aiohttp
+certifi==2026.11.20
+    # via requests
+charset-normalizer==3.5.3
+    # via requests
 clip @ git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
     # via -r requirements.in
 einops==0.8.2
@@ -25,7 +29,9 @@ fsspec==2026.9.0
 ftfy==6.3.1
     # via clip
 idna==3.22
-    # via yarl
+    # via
+    #   requests
+    #   yarl
 imageio==2.38.2
     # via -r requirements.in
 imageio-ffmpeg==0.8.2
@@ -84,6 +90,8 @@ pyyaml==6.0.5
     #   pytorch-lightning
 regex==2026.12.10
     # via clip
+requests==2.34.2
+    # via -r requirements.in
 setuptools==84.2.1
     # via torch
 sympy==1.14.0
@@ -102,6 +110,8 @@ typing-extensions==4.16.0
     #   lightning-utilities
     #   pytorch-lightning
     #   torch
+urllib3==2.8.1
+    # via requests
 wcwidth==0.9.6
     # via ftfy
 yarl==1.25.1
