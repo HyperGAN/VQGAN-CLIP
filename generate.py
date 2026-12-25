@@ -576,7 +576,7 @@ if args.make_video:
 
     #fps = last_frame/10
     fps = np.clip(total_frames/length,min_fps,max_fps)
-    output_file = re.compile('\.png$').sub('.mp4', args.output)
+    output_file = re.compile(r'\.png$').sub('.mp4', args.output)
     p = Popen(['ffmpeg',
                '-y',
                '-f', 'image2pipe',
