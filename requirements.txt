@@ -1,4 +1,4 @@
 # Keep the local CPU/CUDA build installed from the selected PyTorch index.
 torch==2.15.0
 torchvision==0.29.2
--r requirements-common.lock
+-r requirements-common.txt
