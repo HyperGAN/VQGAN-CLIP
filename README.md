@@ -24,12 +24,12 @@ Environment:
 
 ## Set up
 
-Install Python 3.11 and create a fresh environment. Select the official PyTorch wheel index for your hardware (the example uses CUDA 12.6). Use the CPU index at https://download.pytorch.org/whl/cpu for a CPU environment.
+Install Python 3.14 and create a fresh environment. Select the official PyTorch wheel index for your hardware (the example uses CUDA 13.2). Use the CPU index at https://download.pytorch.org/whl/cpu for a CPU environment.
 
 ```sh
-python3.11 -m venv .venv
+python3.14 -m venv .venv
 . .venv/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.13.0 torchvision==0.28.0
+python -m pip install --index-url https://download.pytorch.org/whl/cu132 torch==2.15.0 torchvision==0.29.2
 python -m pip install -r requirements.txt
 git clone https://github.com/CompVis/taming-transformers.git
 git -C taming-transformers checkout --detach 3ba01b241669f5ade541ce990f7650a3b8f65318
@@ -37,7 +37,7 @@ git -C taming-transformers apply ../taming-pytorch.patch
 python generate.py --help
 ```
 
-The patch replaces the removed PyTorch string-type helper in the Taming checkout. The CLIP source revision is pinned in requirements.in. Refresh the Python requirements on Python 3.11 using the uv command recorded at the top of requirements-common.lock.
+The patch replaces the removed PyTorch string-type helper in the Taming checkout. The CLIP source revision is pinned in requirements.in. Refresh the Python requirements on Python 3.14 using the uv command recorded at the top of requirements-common.lock.
 
 You will also need at least 1 VQGAN pretrained model. E.g.
 
