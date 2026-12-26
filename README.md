@@ -37,7 +37,7 @@ git -C taming-transformers apply ../taming-pytorch.patch
 python generate.py --help
 ```
 
-The patch replaces the removed PyTorch string-type helper in the Taming checkout. The CLIP source revision is pinned in requirements.in. Refresh the Python requirements on Python 3.14 using the uv command recorded at the top of requirements-common.lock.
+The patch replaces the removed PyTorch string-type helper in the Taming checkout. The CLIP source revision is pinned in requirements.in. Refresh the Python requirements on Python 3.14 using the uv command recorded at the top of requirements-common.txt.
 
 You will also need at least 1 VQGAN pretrained model. E.g.
 
